@@ -11,6 +11,12 @@ artifacts:
   authentication/safetydatasheetapi-authentication.yml:
     method: derived
     evidence: declared in the artifact
+  certification/observations-2026-11-11.jsonl:
+    method: unknown
+    evidence: no authorship recorded
+  certification/status.yml:
+    method: unknown
+    evidence: no authorship recorded
   changelog/safetydatasheetapi-changelog.yml:
     method: searched
     evidence: declared in the artifact
@@ -35,6 +41,9 @@ artifacts:
   heartbeat/2026-11-06.yml:
     method: unknown
     evidence: no authorship recorded
+  heartbeat/2026-11-13.yml:
+    method: unknown
+    evidence: no authorship recorded
   hosts/safetydatasheetapi-hosts.yml:
     method: derived
     evidence: declared in the artifact
@@ -56,10 +65,52 @@ artifacts:
   json-schema/safetydatasheetapi-extraction-response-schema.json:
     method: unknown
     evidence: no authorship recorded
+  kin/checks-2026-10-11T110117.yml:
+    method: generated
+    evidence: Kin Score snapshot written by score.rb
   kin/checks-2026-10-23T222754.yml:
     method: generated
     evidence: Kin Score snapshot written by score.rb
-  kin/checks-2026-11-02T082323.yml:
+  kin/checks-2026-11-06T143934.yml:
+    method: generated
+    evidence: Kin Score snapshot written by score.rb
+  kin/score-2026-09-16T210549.yml:
+    method: generated
+    evidence: Kin Score snapshot written by score.rb
+  kin/score-2026-09-16T225339.yml:
+    method: generated
+    evidence: Kin Score snapshot written by score.rb
+  kin/score-2026-09-17T211151.yml:
+    method: generated
+    evidence: Kin Score snapshot written by score.rb
+  kin/score-2026-09-17T233623.yml:
+    method: generated
+    evidence: Kin Score snapshot written by score.rb
+  kin/score-2026-09-18T205255.yml:
+    method: generated
+    evidence: Kin Score snapshot written by score.rb
+  kin/score-2026-09-18T231945.yml:
+    method: generated
+    evidence: Kin Score snapshot written by score.rb
+  kin/score-2026-09-19T165737.yml:
+    method: generated
+    evidence: Kin Score snapshot written by score.rb
+  kin/score-2026-09-19T193153.yml:
+    method: generated
+    evidence: Kin Score snapshot written by score.rb
+  kin/score-2026-09-20T205903.yml:
+    method: generated
+    evidence: Kin Score snapshot written by score.rb
+  kin/score-2026-09-20T232958.yml:
+    method: generated
+    evidence: Kin Score snapshot written by score.rb
+  kin/score-2026-09-21T211425.yml:
+    method: generated
+    evidence: Kin Score snapshot written by score.rb
+  kin/score-2026-09-21T233935.yml:
+    method: generated
+    evidence: Kin Score snapshot written by score.rb
+  kin/score-2026-09-22T213221.yml:
     method: generated
     evidence: Kin Score snapshot written by score.rb
   kin/score-2026-09-23T000603.yml:
@@ -125,6 +176,9 @@ artifacts:
   kin/score-2026-11-02T082323.yml:
     method: generated
     evidence: Kin Score snapshot written by score.rb
+  kin/score-2026-11-06T143934.yml:
+    method: generated
+    evidence: Kin Score snapshot written by score.rb
   llms/safetydatasheetapi-llms-full.txt:
     method: searched
     evidence: 'derive-llms-provenance.py: harvested'
@@ -134,6 +188,9 @@ artifacts:
   llms/safetydatasheetapi-llms.txt:
     method: searched
     evidence: 'derive-llms-provenance.py: harvested'
+  mcp/safetydatasheetapi-hosted-mcp.yml:
+    method: unknown
+    evidence: no authorship recorded
   mcp/safetydatasheetapi-mcp.yml:
     method: derived
     evidence: declared in the artifact
@@ -153,9 +210,18 @@ artifacts:
   openapi/safetydatasheetapi-extraction-api-openapi.yml:
     method: derived
     evidence: paths are a subset of openapi/_original/ (split from the harvested spec)
+  openapi/safetydatasheetapi-openapi.yaml:
+    method: unknown
+    evidence: no authorship recorded
   openapi/safetydatasheetapi-website-api-openapi.yml:
     method: derived
     evidence: paths are a subset of openapi/_original/ (split from the harvested spec)
+  packages/safetydatasheetapi-packages.yml:
+    method: searched
+    evidence: declared in the artifact
+  patterns/safetydatasheetapi-patterns.yml:
+    method: derived
+    evidence: declared in the artifact
   plans/safetydatasheetapi-plans-pricing.yml:
     method: searched
     evidence: declared in the artifact
@@ -175,11 +241,14 @@ artifacts:
     method: searched
     evidence: declared in the artifact
   skills/_index.yml:
-    method: generated
-    evidence: declared in the artifact
+    method: unknown
+    evidence: no authorship recorded
   skills/safetydatasheetapi-bulk-extraction.md:
     method: generated
     evidence: declared in the artifact
+  skills/safetydatasheetapi-extract_sds.md:
+    method: unknown
+    evidence: no authorship recorded
   sla/safetydatasheetapi-sla.yml:
     method: generated
     evidence: declared in the artifact

@@ -1,4 +1,5 @@
 generated: '2026-09-16'
+name: "Safety Data Sheet API Pricing"
 method: searched
 source: https://safetydatasheetapi.com/#pricing (pricing anchors published verbatim in the
   provider's own llms.txt and llms-full.txt; the HTML pricing page itself is behind a Cloudflare
@@ -39,7 +40,7 @@ plans:
     Priced to value; includes setup, SLA, data residency, and custom validation. Enterprise deals
     close directly (no published list price).
 x-canonical:
-  generated: '2026-11-06'
+  generated: '2026-11-13'
   vocabulary: engine/economics/plans-canonical.yml
   models:
   - free

@@ -1,0 +1,231 @@
+name: SafetyDataSheetAPI
+
+description: A REST API by SafetyDataSheetAPI (a product of DscvryAI) that converts Safety Data Sheet PDFs into normalized 16-section structured
+  records (product identity, GHS/H&P statements, composition, exposure controls/PPE, tox/eco data, disposal, transport, regulatory, revision metadata)
+  output as JSON, XML, and CSV with confidence scores and warnings. Supports OCR for scanned PDFs, multilingual input, custom schema mapping,
+  and bulk/webhook async flows.
+
+url: https://raw.githubusercontent.com/api-evangelist/safety-data-sheet-sds-msds-extraction-api/refs/heads/main/apis.yml
+
+accessModel:
+  pricing: freemium
+  onboarding: self-serve
+  trial: false
+  try_now: true
+  public: false
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Self-serve signup
+  confidence: high
+  probe_state: blocked
+  source:
+  - plans
+  - authentication
+  - rate-limits
+  - security
+  generated: '2026-11-13'
+  method: derived
+created: '2026-09-16'
+
+modified: '2026-10-06'
+
+specificationVersion: '0.21'
+
+tags:
+- Safety Data Sheets
+- msds
+- ghs-classification
+- chemical-compliance
+- EHS
+- Regulatory Compliance
+- Document Extraction
+- OCR
+- pdf-to-json
+- data-normalization
+- ERP Integration
+- PLM
+- Supply Chain
+- Chemicals
+
+tags_raw:
+- sds
+- msds
+- safety-data-sheets
+- ghs-classification
+- chemical-compliance
+- ehs
+- regulatory-compliance
+- document-extraction
+- ocr
+- pdf-to-json
+- data-normalization
+- erp-integration
+- plm
+- supply-chain
+- chemicals
+- SDS
+
+maintainers:
+- FN: SafetyDataSheetAPI (DscvryAI)
+  email: sales@safetydatasheetapi.com
+  url: https://safetydatasheetapi.com/contact/
+
+common:
+- type: MCPServer
+  url: mcp/safetydatasheetapi-mcp.yml
+- type: AgenticAccess
+  url: agentic-access/safetydatasheetapi-agentic-access.yml
+- type: Spectral
+  url: rules/safetydatasheetapi-rules.yml
+- type: JSONLD
+  url: json-ld/safetydatasheetapi-context.jsonld
+- type: Vocabulary
+  url: vocabulary/safetydatasheetapi-vocabulary.yml
+- type: AgentSkill
+  url: skills/_index.yml
+- type: Webhooks
+  url: asyncapi/safetydatasheetapi-webhooks.yml
+- type: DataModel
+  url: data-model/safetydatasheetapi-data-model.yml
+- type: ChangeLog
+  url: changelog/safetydatasheetapi-changelog.yml
+- type: Idempotency
+  url: conventions/safetydatasheetapi-conventions.yml
+- type: Authentication
+  url: authentication/safetydatasheetapi-authentication.yml
+- type: ErrorCatalog
+  url: errors/safetydatasheetapi-problem-types.yml
+- type: Conformance
+  url: conformance/safetydatasheetapi-conformance.yml
+- type: LLMsTxt
+  url: llms/safetydatasheetapi-llms.txt
+- type: Hosts
+  url: hosts/safetydatasheetapi-hosts.yml
+- type: Vendors
+  url: vendors/safetydatasheetapi-vendors.yml
+- type: Packages
+  url: packages/safetydatasheetapi-packages.yml
+- type: TermsOfService
+  url: https://safetydatasheetapi.com/terms/
+- type: StatusPage
+  url: https://status.safetydatasheetapi.com/
+- type: Security
+  url: https://safetydatasheetapi.com/security/
+- type: SDKs
+  url: https://safetydatasheetapi.com/sdks/
+- type: Roadmap
+  url: https://safetydatasheetapi.com/roadmap/
+- type: PrivacyPolicy
+  url: https://safetydatasheetapi.com/privacy/
+- type: GitHubOrganization
+  url: https://github.com/safetydatasheetapi
+- type: Documentation
+  url: https://api.safetydatasheetapi.com/docs
+- type: ChangeLog
+  url: https://safetydatasheetapi.com/changelog/
+- type: VulnerabilityDisclosure
+  url: security/safetydatasheetapi-vulnerability-disclosure.yml
+- type: X-MCPManifest
+  url: mcp/safetydatasheetapi-hosted-mcp.yml
+- url: https://safetydatasheetapi.com/blog/
+  type: Blog
+- type: DomainSecurity
+  url: security/safetydatasheetapi-domain-security.yml
+- type: Plans
+  url: plans/safetydatasheetapi-plans-pricing.yml
+- type: RateLimits
+  url: rate-limits/safetydatasheetapi-rate-limits.yml
+- type: Conventions
+  url: conventions/safetydatasheetapi-conventions.yml
+- type: Website
+  url: https://safetydatasheetapi.com
+
+apis:
+- aid: safetydatasheetapi:safetydatasheetapi-account-api
+  name: SafetyDataSheetAPI Account API
+  description: Prepaid balance and usage for per-customer API keys.
+  humanURL: https://safetydatasheetapi.com/api-docs/
+  baseURL: https://safetydatasheetapi.com
+  tags:
+  - Account
+  properties:
+  - type: OpenAPI
+    url: openapi/safetydatasheetapi-account-api-openapi.yml
+  - type: Documentation
+    url: https://safetydatasheetapi.com/api-docs/
+  - type: LLMsTxt
+    url: https://safetydatasheetapi.com/llms.txt
+- aid: safetydatasheetapi:safetydatasheetapi-bulk-api
+  name: SafetyDataSheetAPI Bulk API
+  description: Asynchronous multi-document extraction jobs with optional signed webhooks.
+  humanURL: https://safetydatasheetapi.com/api-docs/
+  baseURL: https://safetydatasheetapi.com
+  tags:
+  - Bulk
+  properties:
+  - type: OpenAPI
+    url: openapi/safetydatasheetapi-bulk-api-openapi.yml
+  - type: Documentation
+    url: https://safetydatasheetapi.com/api-docs/
+  - type: LLMsTxt
+    url: https://safetydatasheetapi.com/llms.txt
+- aid: safetydatasheetapi:safetydatasheetapi-extraction-api
+  name: SafetyDataSheetAPI Extraction API
+  description: Synchronous single-document SDS extraction.
+  humanURL: https://safetydatasheetapi.com/api-docs/
+  baseURL: https://safetydatasheetapi.com
+  tags:
+  - Extraction
+  properties:
+  - type: OpenAPI
+    url: openapi/safetydatasheetapi-extraction-api-openapi.yml
+  - type: Documentation
+    url: https://safetydatasheetapi.com/api-docs/
+  - type: LLMsTxt
+    url: https://safetydatasheetapi.com/llms.txt
+- aid: safetydatasheetapi:safetydatasheetapi-website-api
+  name: SafetyDataSheetAPI Website API
+  description: >-
+    Public website endpoints used by the sample uploader and contact form. Not for production extraction.
+  humanURL: https://safetydatasheetapi.com/api-docs/
+  baseURL: https://safetydatasheetapi.com
+  tags:
+  - Websites
+  tags_raw:
+  - Website
+  properties:
+  - type: OpenAPI
+    url: openapi/safetydatasheetapi-website-api-openapi.yml
+  - type: Documentation
+    url: https://safetydatasheetapi.com/api-docs/
+  - type: LLMsTxt
+    url: https://safetydatasheetapi.com/llms.txt
+generated:
+  by: apis.io/add
+  model: claude-opus-4-8
+  confidence: 95
+  at: '2026-09-16T09:34:47.133Z'
+
+aid: safetydatasheetapi
+
+x-coverage:
+  state: blocked
+  reason: bot-challenge
+  detail: The published OpenAPI (/openapi.yaml), API docs, homepage, sitemap.xml and site-index.json all return a Cloudflare "Just a moment" JS
+    interstitial (HTTP 403) to both curl and WebFetch, so the contract could not be fetched or derived; only the text/plain llms.txt and llms-full.txt
+    pass the edge, and the advertised API host api.safetydatasheetapi.com is additionally NXDOMAIN.
+  evidence:
+  - url: https://safetydatasheetapi.com/openapi.yaml
+    status: 403
+  - url: https://safetydatasheetapi.com/api-docs/
+    status: 403
+  - url: https://safetydatasheetapi.com/llms.txt
+    status: 200
+  checked: '2026-09-16'
+x-enrichment:
+  date: '2026-11-09'
+  status: enriched
+  artifacts_added: 25
+  pass: modular-v1
+  engine: identity=local,contract=local,surfaces=local,docs=local,regulatory=local
