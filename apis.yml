@@ -1,12 +1,9 @@
 name: SafetyDataSheetAPI
-
 description: A REST API by SafetyDataSheetAPI (a product of DscvryAI) that converts Safety Data Sheet PDFs into normalized 16-section structured
   records (product identity, GHS/H&P statements, composition, exposure controls/PPE, tox/eco data, disposal, transport, regulatory, revision metadata)
   output as JSON, XML, and CSV with confidence scores and warnings. Supports OCR for scanned PDFs, multilingual input, custom schema mapping,
   and bulk/webhook async flows.
-
 url: https://raw.githubusercontent.com/api-evangelist/safety-data-sheet-sds-msds-extraction-api/refs/heads/main/apis.yml
-
 accessModel:
   pricing: freemium
   onboarding: self-serve
@@ -24,14 +21,11 @@ accessModel:
   - authentication
   - rate-limits
   - security
-  generated: '2026-11-13'
+  generated: '2026-11-20'
   method: derived
 created: '2026-09-16'
-
 modified: '2026-10-06'
-
 specificationVersion: '0.21'
-
 tags:
 - Safety Data Sheets
 - msds
@@ -47,7 +41,6 @@ tags:
 - PLM
 - Supply Chain
 - Chemicals
-
 tags_raw:
 - sds
 - msds
@@ -65,13 +58,14 @@ tags_raw:
 - supply-chain
 - chemicals
 - SDS
-
 maintainers:
 - FN: SafetyDataSheetAPI (DscvryAI)
   email: sales@safetydatasheetapi.com
   url: https://safetydatasheetapi.com/contact/
-
 common:
+- type: CapabilityMap
+  url: capabilities/safetydatasheetapi-capability-edges.yml
+  name: Safety Data Sheet (SDS/MSDS) Extraction API Business Capability Map
 - type: MCPServer
   url: mcp/safetydatasheetapi-mcp.yml
 - type: AgenticAccess
@@ -104,8 +98,6 @@ common:
   url: hosts/safetydatasheetapi-hosts.yml
 - type: Vendors
   url: vendors/safetydatasheetapi-vendors.yml
-- type: Packages
-  url: packages/safetydatasheetapi-packages.yml
 - type: TermsOfService
   url: https://safetydatasheetapi.com/terms/
 - type: StatusPage
@@ -140,7 +132,6 @@ common:
   url: conventions/safetydatasheetapi-conventions.yml
 - type: Website
   url: https://safetydatasheetapi.com
-
 apis:
 - aid: safetydatasheetapi:safetydatasheetapi-account-api
   name: SafetyDataSheetAPI Account API
@@ -170,6 +161,10 @@ apis:
     url: https://safetydatasheetapi.com/api-docs/
   - type: LLMsTxt
     url: https://safetydatasheetapi.com/llms.txt
+  - type: JSONSchema
+    url: json-schema/safetydatasheetapi-bulk-job-status-schema.json
+  - type: JSONSchema
+    url: json-schema/safetydatasheetapi-bulk-job-accepted-schema.json
 - aid: safetydatasheetapi:safetydatasheetapi-extraction-api
   name: SafetyDataSheetAPI Extraction API
   description: Synchronous single-document SDS extraction.
@@ -186,8 +181,7 @@ apis:
     url: https://safetydatasheetapi.com/llms.txt
 - aid: safetydatasheetapi:safetydatasheetapi-website-api
   name: SafetyDataSheetAPI Website API
-  description: >-
-    Public website endpoints used by the sample uploader and contact form. Not for production extraction.
+  description: Public website endpoints used by the sample uploader and contact form. Not for production extraction.
   humanURL: https://safetydatasheetapi.com/api-docs/
   baseURL: https://safetydatasheetapi.com
   tags:
@@ -201,14 +195,14 @@ apis:
     url: https://safetydatasheetapi.com/api-docs/
   - type: LLMsTxt
     url: https://safetydatasheetapi.com/llms.txt
+  - type: JSONSchema
+    url: json-schema/safetydatasheetapi-extraction-response-schema.json
 generated:
   by: apis.io/add
   model: claude-opus-4-8
   confidence: 95
   at: '2026-09-16T09:34:47.133Z'
-
 aid: safetydatasheetapi
-
 x-coverage:
   state: blocked
   reason: bot-challenge
@@ -224,8 +218,8 @@ x-coverage:
     status: 200
   checked: '2026-09-16'
 x-enrichment:
-  date: '2026-11-09'
-  status: enriched
-  artifacts_added: 25
+  date: '2026-11-17'
+  status: nochange
+  artifacts_added: 0
   pass: modular-v1
   engine: identity=local,contract=local,surfaces=local,docs=local,regulatory=local
