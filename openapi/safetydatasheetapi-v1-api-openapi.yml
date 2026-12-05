@@ -1,0 +1,257 @@
+openapi: 3.1.0
+info:
+  title: Safety Data Sheet API
+  version: '1'
+  description: Send one safety data sheet (PDF) and receive its fields as JSON. Which
+    fields are returned, and their format, is set by the output schema agreed with
+    you; fetch it with GET /v1/schema. Breaking changes to this HTTP contract get
+    a new path prefix (/v2); new output fields come as a new, dated schema id.
+servers:
+- url: https://api.safetydatasheetapi.com
+security:
+- apiKey: []
+paths:
+  /v1/health:
+    get:
+      summary: Service check
+      security: []
+      responses:
+        '200':
+          description: The service is up.
+          headers:
+            engine-version:
+              description: Build of the extraction engine that produced the response.
+              schema:
+                type: string
+            x-request-id:
+              description: Unique id of this request.
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok:
+                    type: boolean
+  /v1/schema:
+    get:
+      summary: Your output schema
+      description: The JSON Schema (draft 2020-12) that a successful POST /v1/extract
+        response follows. Does not count against your allowance.
+      responses:
+        '200':
+          description: The JSON Schema.
+          headers:
+            schema-version:
+              description: Dated id of the output schema this response follows.
+              schema:
+                type: string
+            engine-version:
+              description: Build of the extraction engine that produced the response.
+              schema:
+                type: string
+            x-request-id:
+              description: Unique id of this request.
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                type: object
+        '401':
+          description: 'No key, or the key is not valid. Error codes: `missing_api_key`,
+            `unknown_key`.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '403':
+          description: 'The key exists but cannot be used. Error codes: `revoked`,
+            `expired`, `allowance_used`.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+  /v1/extract:
+    post:
+      summary: Extract one safety data sheet
+      description: The request body is the PDF itself. A 200 is returned only when
+        every field could be filled and every built-in check passed; otherwise the
+        answer is a 422 and nothing is counted against your allowance. Only 200 responses
+        count against the allowance.
+      parameters:
+      - name: envelope
+        in: query
+        required: false
+        schema:
+          type: boolean
+          default: false
+        description: 'false (default): the body is exactly the output JSON. true:
+          the body is {data, meta}, where meta holds the request id, schema id, page
+          count, extraction mode, processing calls, the checks run, and the source
+          rows each field was read from. With true, a 422 also carries the partial
+          output under `partial`.'
+      - name: direct
+        in: query
+        required: false
+        schema:
+          type: boolean
+          default: false
+        description: 'false (default): a PDF without a usable text layer gets 422
+          unreadable_pdf. true: such a PDF is read directly instead. When the checks
+          that can run on the answer pass, the response is a 200 that counts against
+          the allowance, carries extraction-mode: direct, and its fields are not verified
+          against the document. Otherwise it is a 422 or 502.'
+      requestBody:
+        required: true
+        content:
+          application/pdf:
+            schema:
+              type: string
+              format: binary
+      responses:
+        '200':
+          description: The extracted fields, following the schema from GET /v1/schema
+            (or {data, meta} with envelope=true).
+          headers:
+            schema-version:
+              description: Dated id of the output schema this response follows.
+              schema:
+                type: string
+            engine-version:
+              description: Build of the extraction engine that produced the response.
+              schema:
+                type: string
+            x-request-id:
+              description: Unique id of this request.
+              schema:
+                type: string
+            extraction-mode:
+              description: 'standard: read from the PDF''s text layer. direct: the
+                text layer was unusable, so the fields were read from the PDF itself;
+                the checks note what could not be verified.'
+              schema:
+                type: string
+                enum:
+                - standard
+                - direct
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          description: 'The body is not a PDF. Error codes: `not_a_pdf`.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '401':
+          description: 'No key, or the key is not valid. Error codes: `missing_api_key`,
+            `unknown_key`.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '403':
+          description: 'The key exists but cannot be used. Error codes: `revoked`,
+            `expired`, `allowance_used`.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '405':
+          description: 'Wrong HTTP method. Error codes: `method_not_allowed`.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '413':
+          description: 'The PDF is over the size or page limit. Error codes: `too_large`,
+            `too_many_pages`.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '415':
+          description: 'The Content-Type is not application/pdf. Error codes: `unsupported_media_type`.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '422':
+          description: 'The PDF has no readable text layer (send ?direct=true to request
+            a direct read), or the extraction is incomplete (a check failed or a field
+            could not be filled). The response lists failed_checks and pending fields.
+            Error codes: `unreadable_pdf`, `extraction_incomplete`.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          headers:
+            extraction-mode:
+              description: Present once the PDF has been read; direct when a direct
+                read was attempted.
+              schema:
+                type: string
+                enum:
+                - standard
+                - direct
+        '500':
+          description: 'Unexpected error. Error codes: `internal_error`.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '502':
+          description: 'The model stage failed. Not counted against your allowance;
+            retry later. Error codes: `model_error`.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          headers:
+            extraction-mode:
+              description: direct when a direct read was attempted.
+              schema:
+                type: string
+                enum:
+                - standard
+                - direct
+        '503':
+          description: 'The service cannot take documents right now. Error codes:
+            `model_unavailable`, `budget_exhausted`.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+components:
+  securitySchemes:
+    apiKey:
+      type: http
+      scheme: bearer
+      description: 'Your API key: `Authorization: Bearer <key>`.'
+  schemas:
+    Problem:
+      type: object
+      required:
+      - error
+      - detail
+      - request_id
+      properties:
+        error:
+          type: string
+          description: Machine-readable error code.
+        detail:
+          type: string
+          description: Human-readable explanation.
+        request_id:
+          type: string
+          description: Also sent as the x-request-id header. Quote it when contacting
+            support.
+x-provenance:
+  method: harvested
+  publisher: SafetyDataSheetAPI
+  source: https://api.safetydatasheetapi.com/v1/openapi.json
+  note: split by refine-openapis from the provider's own published document, verified by fetch (openapi/_original/*.fetch.json);
+    stamped by stamp-openapi-provenance.py (roadmap#793)
